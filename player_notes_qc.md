@@ -1,6 +1,6 @@
 # player_notes.json — Sync QC Report
 
-Run: 2026-11-25T21:31:13.015Z
+Run: 2026-11-28T19:52:07.372Z
 
 - Rows in sheet: 10
 - Clean rows synced: 10
