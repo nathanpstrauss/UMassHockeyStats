@@ -173,7 +173,7 @@ table.sub tr.career-line td{border-top:1px solid var(--border);font-weight:700;c
     <span class="ctrl-label">Status</span>
     <div class="toggle-group" id="status-toggles">
       <button class="toggle-btn active" data-status="all">All</button>
-      <button class="toggle-btn" data-status="active">Active '25-26</button>
+      <button class="toggle-btn" data-status="active">Active '26-27</button>
     </div>
     <div class="ctrl-divider"></div>
     <div class="search-wrap">
@@ -192,6 +192,7 @@ table.sub tr.career-line td{border-top:1px solid var(--border);font-weight:700;c
 
 <script src="site_data.js"></script>
 <script src="pro_stats.js"></script>
+<script src="pro_stats_2026-27.js"></script>
 <script>
 (function(){
   "use strict";
@@ -223,7 +224,7 @@ table.sub tr.career-line td{border-top:1px solid var(--border);font-weight:700;c
       role: rec.role || 'skater',
       seasons,
       proEligible: seasons.some(s=>PRO_SET.has(s.bucket)),
-      active2526: seasons.some(s=>s.season==='2025-26' && PRO_SET.has(s.bucket))
+      active2526: seasons.some(s=>s.season==='2026-27' && PRO_SET.has(s.bucket))
     };
   }).filter(p=>p.proEligible);
 
@@ -257,7 +258,7 @@ table.sub tr.career-line td{border-top:1px solid var(--border);font-weight:700;c
       if(p.role!==role) return;
       const rel = relevantSeasons(p);
       if(!rel.length) return; // not present in this view
-      if(state.status==='active' && !rel.some(s=>s.season==='2025-26')) return;
+      if(state.status==='active' && !rel.some(s=>s.season==='2026-27')) return;
       if(q && !p.name.toLowerCase().includes(q) && !p.key.toLowerCase().includes(q)) return;
       const agg = sumSeasons(rel);
       const leagues = [...new Set(rel.map(s=>s.bucket))]
@@ -405,7 +406,7 @@ table.sub tr.career-line td{border-top:1px solid var(--border);font-weight:700;c
     const goalies=sortRows(buildRows('goalie'),'goalie');
 
     // result meta
-    const scope = VIEW_LABEL[state.view] + (state.status==='active' ? " · Active '25-26" : '');
+    const scope = VIEW_LABEL[state.view] + (state.status==='active' ? " · Active '26-27" : '');
     document.getElementById('result-meta').textContent =
       `${scope} — ${skaters.length} skater${skaters.length===1?'':'s'}, ${goalies.length} goalie${goalies.length===1?'':'s'}`;
 
