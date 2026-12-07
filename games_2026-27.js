@@ -17,5 +17,7 @@ const GAMES_2627 = [
 {"d":"11/13/26","o":"Boston College","a":"Mullins Center","l":"Amherst","ug":1,"og":3,"r":"L","c":"Greg Carvel","s":"2026-27","v":"H"},
 {"d":"11/14/26","o":"Boston College","a":"Conte Forum","l":"Chestnut Hill","ug":2,"og":4,"r":"L","c":"Greg Carvel","s":"2026-27","v":"A"},
 {"d":"11/19/26","o":"Providence","a":"Mullins Center","l":"Amherst","ug":2,"og":4,"r":"L","c":"Greg Carvel","s":"2026-27","v":"H"},
-{"d":"11/21/26","o":"Providence","a":"Schneider Arena","l":"Providence","ug":3,"og":9,"r":"L","c":"Greg Carvel","s":"2026-27","v":"A"}
+{"d":"11/21/26","o":"Providence","a":"Schneider Arena","l":"Providence","ug":3,"og":9,"r":"L","c":"Greg Carvel","s":"2026-27","v":"A"},
+{"d":"12/04/26","o":"Northeastern","a":"Mullins Center","l":"Amherst","ug":4,"og":3,"r":"W","c":"Greg Carvel","s":"2026-27","v":"H"},
+{"d":"12/05/26","o":"Northeastern","a":"Mullins Center","l":"Amherst","ug":3,"og":0,"r":"W","c":"Greg Carvel","s":"2026-27","v":"H"}
 ];
