@@ -1,0 +1,35 @@
+name: Blog Feed
+
+# Runs blog_feed.py: reads the UMass Hockey Blog (Substack) RSS feed and
+# commits blog_posts.json if a post was added or changed. The home page
+# reads blog_posts.json. Upload this file to .github/workflows/.
+on:
+  schedule:
+    - cron: '17 */2 * * *'   # every 2 hours, at :17 past
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  blog-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Run blog_feed.py
+        run: python3 blog_feed.py --apply
+
+      - name: Commit changes if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add blog_posts.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update blog posts [automated]"
+            git pull --rebase
+            git push
+          fi

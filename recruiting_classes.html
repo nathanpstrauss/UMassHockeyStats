@@ -4,79 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>UMass Hockey — NHL Draft</title>
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&family=Oswald:wght@400;500;600;700;800;900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#F7F5F1;--surface:#FFFFFF;--surface2:#FAF8F4;--surface3:#EFEBE3;
-  --border:#E4DFD7;--border2:#CEC8BD;--border-faint:#EFEBE4;
-  --text:#1B1714;--muted:#8B847A;--muted2:#A9A299;
-  --maroon:#881C1C;--maroon-light:#F4E7E7;--maroon-line:#E2C4C4;
-  --gold:#B0892E;--gold-dim:#F6EFDD;--gold-border:#E6D5A8;
-  --green:#1A8A50;--green-bg:rgba(26,138,80,.08);--green-border:rgba(26,138,80,.2);
-  --blue:#2E5E9E;--blue-bg:#E5ECF5;--blue-border:#C5D5EA;
-  --font-display:'Zilla Slab',Georgia,serif;
-  --font-ui:'Oswald','Arial Narrow',sans-serif;
-  --font-body:'Source Sans 3',system-ui,sans-serif;
-  --shadow-xs:0 1px 2px rgba(40,30,20,.05);
-  --shadow-sm:0 1px 3px rgba(40,30,20,.07),0 1px 2px rgba(40,30,20,.04);
-}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh}
 
-/* Nav */
-nav{background:rgba(247,245,241,.92);border-bottom:1px solid var(--border);
-  padding:0 24px;display:flex;align-items:center;position:sticky;top:0;z-index:100;
-  backdrop-filter:blur(10px);box-shadow:var(--shadow-xs)}
-.nav-logo{color:var(--text);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:32px;padding:10px 0}
-.nav-links{display:flex;gap:4px;align-items:center}
-.nav-links a{padding:5px 10px;border-radius:5px;font-size:11px;font-weight:700;
-  letter-spacing:1.5px;color:var(--muted2);text-decoration:none;
-  font-family:var(--font-ui);text-transform:uppercase;transition:color .15s;
-  border-bottom:2px solid transparent}
-.nav-links a:hover{color:var(--text)}
-.nav-links a.active{color:var(--text);border-bottom-color:var(--maroon)}
-.nav-links a.external{color:var(--maroon)}
-
-/* Header */
-.header{padding:28px 24px 22px;border-bottom:1px solid var(--border)}
-.header-inner{max-width:1180px;margin:0 auto}
-.header-eyebrow{font-family:var(--font-ui);font-size:10px;font-weight:800;letter-spacing:2px;
-  text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.header-title{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--text);
-  margin-bottom:18px;letter-spacing:-.3px}
-
-
-
-/* Controls */
-.controls{padding:12px 24px;border-bottom:1px solid var(--border);background:var(--surface)}
-.controls-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.ctrl-label{font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:.8px;
-  text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.toggle-group{display:flex;gap:2px;background:var(--surface2);border:1px solid var(--border);
-  border-radius:6px;padding:3px}
-.toggle-btn{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;
-  letter-spacing:.5px;padding:4px 12px;border-radius:4px;border:none;
-  background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
-.toggle-btn.active{background:var(--maroon);color:#fff}
-.ctrl-select{font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.3px;
-  text-transform:uppercase;background:var(--surface);border:1px solid var(--border2);
-  color:var(--text);padding:5px 10px;border-radius:4px;cursor:pointer;appearance:none}
-.ctrl-select:focus{outline:none;border-color:var(--maroon)}
-.ctrl-divider{width:1px;height:22px;background:var(--border);flex-shrink:0}
 .search-wrap{flex:1;min-width:160px;max-width:260px;position:relative}
-.search-input{width:100%;font-family:var(--font-ui);font-size:11px;font-weight:600;
-  background:var(--surface);border:1px solid var(--border2);color:var(--text);
-  padding:5px 28px 5px 10px;border-radius:4px}
-.search-input:focus{outline:none;border-color:var(--maroon)}
 .search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);
   background:none;border:none;cursor:pointer;color:var(--muted2);font-size:14px;line-height:1;display:none}
-.reset-btn{font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:.8px;
-  text-transform:uppercase;background:none;border:1px solid var(--border2);
+.reset-btn{font-family:var(--font-ui);font-size:12px;font-weight:700;
+  background:none;border:1px solid var(--border2);
   color:var(--muted2);padding:5px 10px;border-radius:4px;cursor:pointer}
 .reset-btn:hover{border-color:var(--maroon);color:var(--maroon)}
 .multi-select-wrap{position:relative}
-.multi-select-btn{font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.3px;
-  text-transform:uppercase;background:var(--surface);border:1px solid var(--border2);
+.multi-select-btn{font-family:var(--font-ui);font-size:13px;font-weight:700;
+  background:var(--surface);border:1px solid var(--border2);
   color:var(--text);padding:5px 10px;border-radius:4px;cursor:pointer;white-space:nowrap;
   min-width:100px;text-align:left}
 .multi-select-panel{display:none;position:absolute;top:calc(100% + 4px);left:0;z-index:200;
@@ -84,47 +25,28 @@ nav{background:rgba(247,245,241,.92);border-bottom:1px solid var(--border);
   min-width:110px;padding:4px 0;box-shadow:var(--shadow-sm)}
 .multi-select-panel.open{display:block}
 .multi-opt{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer;
-  font-family:var(--font-ui);font-size:11px;font-weight:600;color:var(--text);white-space:nowrap}
+  font-family:var(--font-ui);font-size:13px;font-weight:600;color:var(--text);white-space:nowrap}
 .multi-opt:hover{background:var(--surface3)}
 .multi-opt input[type=checkbox]{accent-color:var(--maroon);cursor:pointer;flex-shrink:0}
 .multi-opt-all{border-bottom:1px solid var(--border);padding-bottom:7px;margin-bottom:2px;color:var(--maroon)}
 
-/* Result meta */
-.result-meta{font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:.8px;
-  text-transform:uppercase;color:var(--muted);padding:9px 24px;
+.result-meta{font-family:var(--font-ui);font-size:12px;font-weight:700;
+  color:var(--muted);padding:9px 24px;
   border-bottom:1px solid var(--border);background:var(--surface2)}
 .result-meta-inner{max-width:1180px;margin:0 auto}
 
-/* Table */
-.table-wrap{overflow-x:auto;max-width:1180px;margin:0 auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-thead th{font-family:var(--font-ui);font-size:9px;font-weight:800;letter-spacing:1.2px;
-  text-transform:uppercase;color:var(--muted);padding:10px 10px;
-  border-bottom:2px solid var(--border2);text-align:left;
-  background:var(--surface2);cursor:pointer;white-space:nowrap;user-select:none}
 thead th:hover{color:var(--text)}
-thead th.sorted{color:var(--maroon)}
 thead th.asc::after{content:'↑';color:var(--maroon);margin-left:4px}
 thead th.desc::after{content:'↓';color:var(--maroon);margin-left:4px}
 thead th.r{text-align:right}
-tbody tr{border-bottom:1px solid var(--border-faint);transition:background .1s}
-tbody tr:hover{background:var(--surface2)}
-td{padding:9px 10px;vertical-align:middle}
 td.r{text-align:right;font-variant-numeric:tabular-nums}
 td.name-cell{font-weight:600;white-space:nowrap}
 td.name-cell.active-player{color:var(--gold)}
 .group-hdr{background:var(--surface3);border-top:2px solid var(--border2)}
-.group-hdr td{font-family:var(--font-ui);font-size:10px;font-weight:800;letter-spacing:1.2px;
-  text-transform:uppercase;color:var(--muted);padding:8px 10px;cursor:default}
+.group-hdr td{font-family:var(--font-ui);font-size:12px;font-weight:700;
+  color:var(--muted);padding:8px 10px;cursor:default}
 
-/* Badges */
-.pos-badge{font-family:var(--font-ui);font-size:9px;font-weight:800;letter-spacing:.5px;
-  padding:2px 6px;border-radius:3px;display:inline-block}
-.pos-F{background:var(--surface3);color:var(--muted)}
-.pos-D{background:#EAF0F9;color:#2E5E9E}
-.pos-G{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border)}
-
-.rd-badge{font-family:var(--font-ui);font-size:10px;font-weight:800;
+.rd-badge{font-family:var(--font-ui);font-size:12px;font-weight:700;
   padding:2px 7px;border-radius:3px;display:inline-block;white-space:nowrap}
 .rd-1{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border)}
 .rd-2{background:var(--maroon-light);color:var(--maroon);border:1px solid var(--maroon-line)}
@@ -132,7 +54,7 @@ td.name-cell.active-player{color:var(--gold)}
 .rd-late{background:var(--surface3);color:var(--muted)}
 .rd-pending{background:var(--surface3);color:var(--muted2);border:1px dashed var(--border2);font-style:italic}
 
-.tier-badge{font-family:var(--font-ui);font-size:9px;font-weight:800;letter-spacing:.4px;
+.tier-badge{font-family:var(--font-ui);font-size:11px;font-weight:700;
   padding:2px 7px;border-radius:3px;display:inline-block;white-space:nowrap}
 .tier-nhl{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
 .tier-ahl{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
@@ -141,35 +63,17 @@ td.name-cell.active-player{color:var(--gold)}
 .tier-active_college{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border)}
 .tier-commit{background:var(--maroon-light);color:var(--maroon);border:1px solid var(--maroon-line)}
 .tier-other{background:var(--surface3);color:var(--muted2)}
-.ctrl-check{display:flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:11px;
-  font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--text);
+.ctrl-check{display:flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:13px;
+  font-weight:700;color:var(--text);
   cursor:pointer;white-space:nowrap}
 .ctrl-check input[type=checkbox]{accent-color:var(--maroon);cursor:pointer}
 </style>
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-logo">
-    <img src="UMass_Hockey_2_.png" alt="UMass" style="height:34px;width:auto;display:block"/>
-  </a>
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="ncaa_nhl_pipeline.html">NCAA Pipeline</a>
-    <a href="career_stats.html">Career Stats</a>
-    <a href="player_seasons.html">Player Seasons</a>
-    <a href="recruiting_classes.html" class="active">Draft</a>
-    <a href="minutemen_in_the_pros.html">Pros</a>
-    <a href="hea_allstars.html">HEA All-Stars</a>
-    <a href="awards.html">Awards</a>
-    <a href="game_log.html">Game Log</a>
-    <a href="https://umasshockeyblog.substack.com/" class="external" target="_blank" rel="noopener">Blog &#8599;</a>
-  </div>
-</nav>
+<script src="nav.js"></script>
 
 <div class="header">
   <div class="header-inner">
-    <div class="header-eyebrow">Program History &middot; 1991&ndash;Present</div>
     <h1 class="header-title">UMass at the NHL Draft</h1>
 
   </div>
@@ -226,7 +130,7 @@ td.name-cell.active-player{color:var(--gold)}
     <div class="ctrl-divider"></div>
     <span class="ctrl-label">Draft Yr</span>
     <select id="yr-from" class="ctrl-select" onchange="onYrFrom(this)"></select>
-    <span class="ctrl-label" style="letter-spacing:0">to</span>
+    <span class="ctrl-label" style="">to</span>
     <select id="yr-to" class="ctrl-select" onchange="onYrTo(this)"></select>
     <div class="ctrl-divider"></div>
     <label class="ctrl-check"><input type="checkbox" id="show-commits" onchange="onShowCommits(this)"> Show commits</label>
@@ -635,7 +539,7 @@ function render(){
 
   const tbody=document.getElementById('tbody');
   if(!data.length){
-    tbody.innerHTML='<tr><td colspan="17" style="padding:48px 24px;text-align:center;color:var(--muted);font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase">No players match this filter</td></tr>';
+    tbody.innerHTML='<tr><td colspan="17" style="padding:48px 24px;text-align:center;color:var(--muted);font-family:var(--font-ui);font-size:13px;font-weight:700;">No players match this filter</td></tr>';
     document.getElementById('result-meta').textContent='No results';
     return;
   }

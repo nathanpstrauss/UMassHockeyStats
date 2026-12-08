@@ -1,0 +1,115 @@
+/* umasshockeystats.com shared stylesheet
+   Source: Draft page (recruiting_classes.html) tokens and components, Dec 2026.
+   Load order in each page: Google Fonts link, then site.css, then the page's own <style>.
+   Page rules come later, so they win where they repeat a rule here. */
+
+/* Tokens */
+:root{
+  --bg:#F7F5F1;--surface:#FFFFFF;--surface2:#FAF8F4;--surface3:#EFEBE3;
+  --border:#E4DFD7;--border2:#CEC8BD;--border-faint:#EFEBE4;
+  --text:#1B1714;--muted:#8B847A;--muted2:#A9A299;
+  --maroon:#881C1C;--maroon-light:#F4E7E7;--maroon-line:#E2C4C4;
+  --gold:#B0892E;--gold-dim:#F6EFDD;--gold-border:#E6D5A8;
+  --green:#1A8A50;--green-bg:rgba(26,138,80,.08);--green-border:rgba(26,138,80,.2);
+  --blue:#2E5E9E;--blue-bg:#E5ECF5;--blue-border:#C5D5EA;
+  --purple:#6B46A0;--purple-bg:#F0EAF6;
+  /* One font site-wide. The three names stay so older page rules still resolve. */
+  --font-body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:var(--font-body);
+  --font-ui:var(--font-body);
+  --shadow-xs:0 1px 2px rgba(40,30,20,.05);
+  --shadow-sm:0 1px 3px rgba(40,30,20,.07),0 1px 2px rgba(40,30,20,.04);
+  --page-max:1180px;
+  --nav-h:55px;
+}
+
+/* Base */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.4}
+button,input,select{font-family:inherit}
+a{color:inherit}
+
+/* Site nav (written by nav.js) */
+#site-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;
+  min-height:var(--nav-h);padding:0 24px;background:var(--bg);
+  border-bottom:1px solid var(--border)}
+#site-nav .sn-logo{display:flex;align-items:center;margin-right:28px;padding:10px 0;flex-shrink:0}
+#site-nav .sn-logo img{height:34px;width:auto;display:block}
+#site-nav .sn-links{display:flex;gap:4px;align-items:center}
+#site-nav .sn-links a,#site-nav .sn-more-btn{padding:6px 10px;font-size:14px;font-weight:600;
+  color:var(--muted);text-decoration:none;white-space:nowrap;background:none;border:none;
+  border-bottom:2px solid transparent;cursor:pointer;transition:color .15s}
+#site-nav .sn-links a:hover,#site-nav .sn-more-btn:hover{color:var(--text)}
+#site-nav .sn-links a.active,#site-nav .sn-more-btn.active{color:var(--text);border-bottom-color:var(--maroon)}
+#site-nav .sn-links a.external{color:var(--maroon)}
+#site-nav .sn-more-btn::after{content:'\25BE';margin-left:4px;font-size:9px}
+#site-nav .sn-panel{display:none;position:absolute;top:100%;z-index:110;min-width:190px;
+  padding:6px 0;background:var(--surface);border:1px solid var(--border2);border-radius:6px;
+  box-shadow:var(--shadow-sm)}
+#site-nav .sn-panel.open{display:block}
+#site-nav .sn-panel a{display:block;padding:8px 16px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none}
+#site-nav .sn-panel a:hover{background:var(--surface2);color:var(--maroon)}
+#site-nav .sn-panel a.active{color:var(--maroon)}
+
+/* Page header: a title only. No eyebrows or intro text. */
+.header{padding:24px 24px 18px;border-bottom:1px solid var(--border)}
+.header-inner{max-width:var(--page-max);margin:0 auto}
+.header-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.15}
+
+/* Controls */
+.controls{padding:12px 24px;border-bottom:1px solid var(--border);background:var(--surface)}
+.controls-inner{max-width:var(--page-max);margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctrl-label{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.toggle-group{display:flex;gap:2px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:6px;padding:3px}
+.toggle-btn{font-size:13px;font-weight:600;padding:4px 12px;border-radius:4px;border:none;
+  background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
+.toggle-btn:hover{color:var(--text)}
+.toggle-btn.active{background:var(--maroon);color:#fff}
+.ctrl-select{font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--border2);
+  color:var(--text);padding:5px 10px;border-radius:4px;cursor:pointer;appearance:none}
+.ctrl-select:focus{outline:none;border-color:var(--maroon)}
+.ctrl-divider{width:1px;height:22px;background:var(--border);flex-shrink:0}
+.search-input{width:100%;font-size:14px;
+  background:var(--surface);border:1px solid var(--border2);color:var(--text);
+  padding:5px 10px;border-radius:4px}
+.search-input:focus{outline:none;border-color:var(--maroon)}
+.search-input::placeholder{color:var(--muted2)}
+
+/* Tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:var(--page-max);margin:0 auto}
+.table-wrap table{width:100%;border-collapse:collapse;font-size:14px}
+.table-wrap thead th{font-size:12px;font-weight:700;color:var(--muted);padding:10px;border-bottom:2px solid var(--border2);
+  text-align:left;background:var(--surface2);white-space:nowrap;user-select:none}
+.table-wrap thead th.sorted{color:var(--maroon)}
+.table-wrap tbody tr{border-bottom:1px solid var(--border-faint);transition:background .1s}
+.table-wrap tbody tr:hover{background:var(--surface2)}
+.table-wrap td{padding:9px 10px;vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Badges */
+.pos-badge{font-size:11px;font-weight:700;
+  padding:2px 6px;border-radius:3px;display:inline-block;background:var(--surface3);color:var(--muted)}
+.pos-F{background:var(--surface3);color:var(--muted)}
+.pos-D{background:var(--blue-bg);color:var(--blue)}
+.pos-G{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border)}
+
+/* Phones */
+@media (max-width:760px){
+  #site-nav{padding:0 0 0 12px}
+  #site-nav .sn-logo{margin-right:8px}
+  #site-nav .sn-logo img{height:28px}
+  #site-nav .sn-links{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    padding-right:24px;flex:1;
+    -webkit-mask-image:linear-gradient(to right,#000 85%,transparent);
+    mask-image:linear-gradient(to right,#000 85%,transparent)}
+  #site-nav .sn-links::-webkit-scrollbar{display:none}
+  #site-nav .sn-links a,#site-nav .sn-more-btn{padding:12px 8px;font-size:14px}
+  #site-nav .sn-panel{left:0;right:0;border-radius:0;border-left:none;border-right:none}
+  #site-nav .sn-panel a{padding:12px 20px;font-size:15px}
+  .header{padding:18px 14px 14px}
+  .header-title{font-size:24px}
+  .controls{padding:10px 14px}
+  .table-wrap td,.table-wrap thead th{padding-left:7px;padding-right:7px}
+}
