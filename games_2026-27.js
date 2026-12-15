@@ -19,5 +19,7 @@ const GAMES_2627 = [
 {"d":"11/19/26","o":"Providence","a":"Mullins Center","l":"Amherst","ug":2,"og":4,"r":"L","c":"Greg Carvel","s":"2026-27","v":"H"},
 {"d":"11/21/26","o":"Providence","a":"Schneider Arena","l":"Providence","ug":3,"og":9,"r":"L","c":"Greg Carvel","s":"2026-27","v":"A"},
 {"d":"12/04/26","o":"Northeastern","a":"Mullins Center","l":"Amherst","ug":4,"og":3,"r":"W","c":"Greg Carvel","s":"2026-27","v":"H"},
-{"d":"12/05/26","o":"Northeastern","a":"Mullins Center","l":"Amherst","ug":3,"og":0,"r":"W","c":"Greg Carvel","s":"2026-27","v":"H"}
+{"d":"12/05/26","o":"Northeastern","a":"Mullins Center","l":"Amherst","ug":3,"og":0,"r":"W","c":"Greg Carvel","s":"2026-27","v":"H"},
+{"d":"12/11/26","o":"Merrimack","a":"Lawler Arena","l":"North Andover","ug":3,"og":5,"r":"L","c":"Greg Carvel","s":"2026-27","v":"A"},
+{"d":"12/12/26","o":"Merrimack","a":"Mullins Center","l":"Amherst","ug":2,"og":6,"r":"L","c":"Greg Carvel","s":"2026-27","v":"H"}
 ];
